@@ -2,6 +2,8 @@ import React, { createContext, useState, useEffect } from 'react';
 
 export const AuthContext = createContext();
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('token') || null);
@@ -10,7 +12,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     if (token) {
       // Validate token & fetch user details
-      fetch('http://localhost:8000/api/auth/me/', {
+      fetch(`${API_URL}/api/auth/me/`, {
         headers: {
           'Authorization': `Token ${token}`
         }
@@ -35,7 +37,7 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   const login = async (username, password) => {
-    const res = await fetch('http://localhost:8000/api/auth/login/', {
+    const res = await fetch(`${API_URL}/api/auth/login/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password })
@@ -49,7 +51,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const signup = async (username, password, email) => {
-    const res = await fetch('http://localhost:8000/api/auth/signup/', {
+    const res = await fetch(`${API_URL}/api/auth/signup/`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password, email })

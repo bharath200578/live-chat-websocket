@@ -1,6 +1,8 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 export default function Lobby({ onJoinRoom }) {
   const { user, token, logout } = useContext(AuthContext);
   const [roomCode, setRoomCode] = useState('');
@@ -11,7 +13,7 @@ export default function Lobby({ onJoinRoom }) {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/rooms/create/', {
+      const res = await fetch(`${API_URL}/api/rooms/create/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -35,7 +37,7 @@ export default function Lobby({ onJoinRoom }) {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:8000/api/rooms/join/', {
+      const res = await fetch(`${API_URL}/api/rooms/join/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

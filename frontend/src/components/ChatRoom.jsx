@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const WS_URL = import.meta.env.VITE_WS_URL || (API_URL.startsWith('https') ? API_URL.replace('https', 'wss') : API_URL.replace('http', 'ws'));
+
 export default function ChatRoom({ roomCode, onLeaveRoom }) {
   const { user, token } = useContext(AuthContext);
   const [messages, setMessages] = useState([]);
@@ -29,7 +32,7 @@ export default function ChatRoom({ roomCode, onLeaveRoom }) {
 
   // 1. Fetch historical messages of this room
   useEffect(() => {
-    fetch(`http://localhost:8000/api/rooms/${roomCode}/messages/`, {
+    fetch(`${API_URL}/api/rooms/${roomCode}/messages/`, {
       headers: {
         'Authorization': `Token ${token}`
       }
@@ -47,7 +50,7 @@ export default function ChatRoom({ roomCode, onLeaveRoom }) {
 
   // 2. Setup WebSocket connection
   useEffect(() => {
-    const wsUrl = `ws://localhost:8000/ws/chat/${roomCode}/?token=${token}`;
+    const wsUrl = `${WS_URL}/ws/chat/${roomCode}/?token=${token}`;
     const ws = new WebSocket(wsUrl);
     socketRef.current = ws;
 
