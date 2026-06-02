@@ -1,0 +1,7 @@
+django>=4.2,<5.0
+channels>=4.0.0
+daphne>=4.0.0
+djangorestframework
+django-cors-headers
+whitenoise>=6.0.0
+
